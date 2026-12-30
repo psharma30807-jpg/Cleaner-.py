@@ -1,4 +1,4 @@
-# Cleaner-.py# Sales CSV Data Cleaner
+# Sales CSV Data Cleaner
 
 A simple Python project using **Pandas** to clean raw sales data by removing duplicate rows and filling missing values.
 
