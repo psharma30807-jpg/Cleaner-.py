@@ -1,7 +1,7 @@
 import pandas as pd
 
 # 1. Raw sales data load karein
-df = pd.read_csv("sales_data.csv")
+df = pd.read_csv("sales_data.csv",on_bad_lines="skip")
 
 # 2. Duplicate rows hatayein
 df = df.drop_duplicates()
