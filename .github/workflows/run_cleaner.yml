@@ -1,0 +1,34 @@
+name: Run CSV Cleaner
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clean-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Pandas
+        run: pip install pandas
+
+      - name: Run cleaner script
+        run: python cleaner.py
+
+      - name: Commit and push cleaned file
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@https://github.com"
+          git add cleaned_sales_data.csv
+          git commit -m "Add cleaned sales data" || exit 0
+          git push
+          
